@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Task Dashboard</h2>
+    <a href="/projects/">Back to Projects</a>
+    <br><br>
+
+    {% for data in dashboard_data %}
+        <h3>{{ data.project.name }}</h3>
+        <p>Total Tasks: {{ data.total_tasks }}</p>
+        <p>Pending: {{ data.pending }}</p>
+        <p>In Progress: {{ data.in_progress }}</p>
+        <p>Completed: {{ data.completed }}</p>
+        <p>Overdue: {{ data.overdue }}</p>
+        <hr>
+    {% empty %}
+        <p>No projects yet.</p>
+    {% endfor %}
+
+</body>
+</html>

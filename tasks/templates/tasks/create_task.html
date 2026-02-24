@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Task</title>
+</head>
+<body>
+    <h2>Create Task for Project: {{ project.name }}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {{ file_form.as_p }}
+    <button type="submit">Create Task</button>
+    </form>
+
+    <br>
+    <a href="/projects/">Back to Projects</a>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Projects</title>
+</head>
+<body>
+    <a href="/dashboard/">View Dashboard</a>
+<br><br>
+    <a href="/create-project/">Create New Project</a>
+<br><br>
+    <h2>My Projects</h2>
+
+    <a href="/">Home</a>
+    <br><br>
+
+    {% for project in projects %}
+    <p>
+        {{ project.name }} - {{ project.description }}
+        <!-- Link to create a new task for this project -->
+        <a href="/create-task/{{ project.id }}/">Add Task</a>
+    </p>
+{% endfor %}
+
+</body>
+</html>
